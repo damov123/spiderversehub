@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpiderVerseHub | WebOfStories | Fan Page</title>
+  <link rel="icon" href="ASSETS/favicon.png" type="image/png" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+	  html, body {
+  height: 100%;
+  margin: 0;
+}
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+	font-size: clamp(0.85rem, 1vw + 0.5rem, 1rem);
+		display: flex;
+  flex-direction: column;
+
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      z-index: 50;
+      background: transparent;
+      transition: background 0.8s ease;
+    }
+    header.scrolled {
+      opacity: 0;
+    }
+
+    .navbar-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Toggle menu button on left */
+    #menu-btn {
+      position: absolute;
+      left: 24px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.4s ease;
+      z-index: 60;
+    }
+    #menu-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Spider-Man text centered in navbar */
+    .navbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #540c07;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Nav buttons on right */
+    nav {
+      position: absolute;
+      right: 24px;
+      display: flex;
+      gap: 20px;
+      z-index: 60;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      user-select: none;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Overlay Menu */
+    #overlay-menu {
+      position: fixed;
+      top: 0; left: 0;
+      width: 45vw;
+      height: 100vh;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 80px 40px 40px;
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+      z-index: 9999;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.7);
+    }
+    #overlay-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Close button */
+    #close-overlay-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 32px;
+      color: #fff;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      z-index: 110;
+    }
+    #close-overlay-btn:hover {
+      color: #ff3333;
+    }
+
+    .menu-content {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 31rem;
+    }
+
+#overlay-menu nav.menu-section {
+  position: fixed;
+  top: 310px;
+  left: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 5rem;
+  align-items: flex-start;
+}
+
+.menu-extra-text {
+  position: fixed;    /* keeps it in place with the menu */
+  top: calc(120px + 2rem * 3 + 40px); /* move below nav + border */
+  left: 20px;
+  color: white;
+}
+
+#overlay-menu nav.menu-section a {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+#overlay-menu nav.menu-section a:hover {
+  color: #ff4444;
+  text-decoration: underline;
+}
+
+    .menu-secondary {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .menu-tertiary {
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    /* Hero wrapper */
+    .hero-wrapper {
+      position: relative;
+      height: 150vh;
+      z-index: 0;
+    }
+    .video-container {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .video-container video {
+
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Spider-Man big text */
+    #spiderman-text {
+      position: absolute;
+      top: 50vh;
+      left: 2%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+      color: #fff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+	  
+    #Miles-text {
+      position: absolute;
+      top: 50vh;
+      left: 2%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.7);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+      color: #fff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .info-paragraph {
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      color: #ddd;
+      text-align: center;
+      user-select: none;
+      margin-bottom: 15rem;
+		 font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    }
+
+    section.poster {
+      display: flex;
+      align-items: center;
+      gap: 8%;
+      max-width: 1400px;
+      margin: 0 auto 6rem;
+      padding: 0 10%;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 14rem;
+    }
+    .poster img {
+      width: 300px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin-bottom: 1rem;
+    }
+    .poster-text {
+      flex: 1;
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 700px;
+      min-width: 280px;
+    }
+	      .poster-text p {
+      max-width: 70ch;
+      margin-bottom: 1em;
+    }
+section.comic-books {
+  display: flex;
+  width: 100%;
+  /* Remove fixed height so content can expand */
+  height: auto;
+  padding: 4rem 10%;
+  color: #000;
+  background: #fff;
+  align-items: flex-start; /* Keep items aligned at the top */
+  gap: 3rem;
+  flex-wrap: wrap; /* Allows stacking on smaller screens */
+  box-sizing: border-box;
+}
+
+    .comic-books-text {
+      flex: 1;
+      max-width: 60%;
+	overflow-wrap: break-word; /* Ensures long words wrap */
+  word-wrap: break-word;
+  hyphens: auto; /* Optional: adds hyphens if the browser supports it */
+      color: #111;
+		
+    }
+
+    .comic-books-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+		position: relative;
+	top: 0px; /* moves text higher */
+		  font-size: clamp(1.8rem, 4vw, 3.5rem);
+    }
+    .comic-books-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+		 margin-bottom: 16px; /* space between paragraphs */
+      color: #333;
+		  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    }
+
+#comic-books img {
+  width: 600px; /* bigger size */
+  max-width: 100%; /* responsive for smaller screens */
+  display: block;
+}
+
+#comic-books.comic-books-image {
+  flex-basis: 35%;
+  max-width: 600px;
+  height: auto; /* Let height be determined by image */
+}
+
+#comic-books.comic-books-image img {
+  height: 100%;
+  width: auto;
+  object-fit: contain; /* Show full image */
+}
+	  
+#comic-books-reverse {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3rem;
+  background: #fff;
+  padding: 4rem 10%;
+  color: #000;
+}
+
+#comic-books-reverse .comic-books-image {
+  flex: 0 0 35%;
+  max-width: 600px;
+}
+
+#comic-books-reverse .comic-books-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+#comic-books-reverse .comic-books-text {
+  flex: 1;
+  max-width: 60%;
+  color: #111;
+}
+
+/* Mobile stacking */
+@media (max-width: 768px) {
+  #comic-books-reverse {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  #comic-books-reverse .comic-books-image,
+  #comic-books-reverse .comic-books-text {
+    max-width: 100%;
+  }
+}
+    /* Slim timeline navbar */
+    #navbar-timeline {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.4);
+      gap: 30px;
+      padding: 0 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #navbar-timeline.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+#navbar-timeline a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+}
+#navbar-timeline a.active::after {
+  width: 100%;
+}
+
+#navbar-timeline a:hover::after {
+  width: 100%;
+}
+
+/* Underline animation */
+#navbar-timeline a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+    #navbar-timeline a.active {
+      color: #ff0000;
+    }
+	  	  video {
+  width: 100%;
+  height: auto;
+  object-fit: contain; /* or cover if you want full frame fill */
+}
+	  /* Same layout as the first comic section */
+#comic-books-1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 100%;
+  padding: 4rem 10%;
+  color: #000;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+#comic-books-1 .comic-books-image {
+  flex: 0 0 35%;
+  max-width: 600px;
+}
+
+#comic-books-1 .comic-books-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+#comic-books-1 .comic-books-text {
+  flex: 1;
+  max-width: 60%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  color: #111;
+}
+
+#comic-books-1 .comic-books-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+#comic-books-1 .comic-books-text p {
+  line-height: 1.6;
+  margin-bottom: 16px;
+  color: #333;
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+}
+
+/* Desktop layout for reverse section */
+#comic-books-reverse {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+@media (max-width: 768px) {
+  #comic-books,
+  #comic-books-1 {
+    flex-direction: column; /* Image always on top */
+    align-items: center;
+  }
+
+  #comic-books-reverse {
+    flex-direction: column-reverse; /* Image below text */
+    align-items: center;
+  }
+
+  /* Only set full width on mobile */
+  #comic-books .comic-books-image,
+  #comic-books .comic-books-text,
+  #comic-books-1 .comic-books-image,
+  #comic-books-1 .comic-books-text,
+  #comic-books-reverse .comic-books-image,
+  #comic-books-reverse .comic-books-text {
+    max-width: 100%;
+    flex-basis: auto; /* Remove desktop width restriction */
+  }
+}
+}
+#miles-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+	
+}
+	  #miles-section {
+  flex-shrink: 0; /* don’t squish */
+}
+
+#miles-section .image-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+	 margin-bottom: 6rem; /* this is already creating a gap */
+}
+#miles-background {
+  background: url('ASSETS/miles bg14.png') center/cover no-repeat;
+  min-height: 1300px;
+  display: flex;
+  align-items: center;
+  padding: 6rem 10%;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#miles-background .content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+#miles-background .text {
+  flex: 1;
+  color: black;
+  max-width: 800px;
+	  margin-left: 4rem;  /* move text right */
+  transform: translateY(-70px); /* move text up */
+}
+
+#miles-background .text h1 {
+  margin-bottom: 1.5rem;
+  color: black;
+  text-shadow:
+    0px -1px 0 red,
+    1px 0px 0 red,
+    0px 1px 0 red,
+    1px 1px 0 red;
+}
+
+#miles-background .text p {
+  margin-bottom: 1.5rem;
+}
+
+#miles-background .image {
+  flex: 0 0 auto;
+  margin-left: 3rem;
+}
+
+#miles-background .image img {
+  max-width: 600px;
+  height: auto;
+}
+
+#miles-section .image-row img {
+  width: 500px;
+  height: 750px;
+  object-fit: cover;
+}
+	  /* Intro footer (fixed, fades out) */
+#intro-footer {
+  background: rgba(0, 0, 0, 0.85);
+  color: #ccc;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 12px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#intro-footer.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#end-footer {
+  position: relative;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ccc;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 12px;
+  backdrop-filter: blur(5px);
+
+}
+
+#end-footer .footer-container {
+  max-width: none; /* Prevents any max-width restriction */
+}
+/* Loader container */
+  #preloader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 99999;
+  }
+
+  /* Title text */
+  .loader-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; /* smaller size */
+    color: white;
+    letter-spacing: 2px;
+    margin-top: 20px;
+  }
+
+  /* Loading bar at top of page */
+  .loading-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: white;
+    width: 0;
+    animation: load-bar 1.5s ease-out forwards;
+  }
+
+  /* Bar animation */
+  @keyframes load-bar {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  </style>
+</head>
+<body>
+<!-- Loader -->
+<div id="preloader">
+  <!-- Progress bar at top -->
+  <div class="loading-bar"></div>
+  <!-- Centered text -->
+  <h1 class="loader-text">SpiderVerseHub</h1>
+</div>
+<header id="navbar">
+  <div class="navbar-container">
+    <button id="menu-btn">&#9776;</button>
+    <h1 class="navbar-title">SpiderVerseHub</h1>
+    <nav>
+      <a href="spidey game.html">Spidey-Games</a>
+      <a href="Movies.html">Movies</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Secondary slim navbar -->
+<div id="navbar-timeline">
+  <a href="#" id="live-action-link">Live Action</a>
+  <a href="#" id="comics-link">Comics</a>
+  <a href="#" id="Miles-link">Miles Morales</a>
+</div>
+
+<!-- Overlay menu -->
+<div id="overlay-menu" aria-hidden="true">
+  <button id="close-overlay-btn">&times;</button>
+  <div class="menu-content">
+    <nav class="menu-section">
+      <a href="#live-action">Live-Action</a>
+      <a href="#comic">Comics</a>
+      <a href="#miles-section">Miles Morales</a>
+	     <a href="spidey game.html">Spidey-Games</a>
+      <a href="Movies.html">Movies</a>
+    </nav>
+    <div class="menu-secondary">
+      <p>Contact Info</p>
+      <p>Email: damoviana07@gmail.com</p>
+		<p>Created By YourFriendlyNeighbourhoodSpiderMan</p>
+    </div>
+    <div class="menu-tertiary">
+      <p>© 2025 Spider-Man Fan Page</p>
+      
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="hero-wrapper">
+    <div class="video-container">
+      <video autoplay muted loop playsinline>
+        <source src="ASSETS/video8k.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <h2 id="spiderman-text">Spider-Man</h2>
+  </div>
+
+  <p class="info-paragraph">
+     Created by Stan Lee and Steve Ditko, Spider-Man first appeared in 1962 and quickly became a cultural icon. Known for his agility, spider-sense, and witty banter, he protects the city of New York from a wide array of enemies. From battling the Green Goblin to teaming up with the Avengers, Spider-Man's story continues to evolve across comics, movies, and television.
+  </p>
+<section id="live-action">
+  <section class="poster" id="poster-section">
+    <img src="ASSETS/spiderman tobey.png" alt="Spider-Man Poster" />
+    <div class="poster-text">
+		<h2>Spider-Man (2002)</h2>
+          <p>The Sam Raimi Spider-Man trilogy stars Tobey Maguire as Peter Parker. Motivated by the tragic loss of his Uncle Ben “with great power comes great responsibility,” Peter balances his everyday struggles with fighting villains like the Green Goblin, Doc Ock, Sandman, and Venom.</p>
+      <p>Tobey Maguire was drawn to Spider-Man because of the character’s relatable humanity — a flawed but determined hero who chooses to do what’s right despite personal struggles. Peter’s own words, “I believe there’s a hero in all of us,” capturing the heart of Spider-Man’s message about courage and responsibility.</p>
+    </div>
+  </section>
+	  </section>
+  
+  <section class="poster">
+    <img src="ASSETS/spiderman andrew.png" alt="Spider-Man Poster" />
+    <div class="poster-text">
+		<h2>The Amazing Spider-Man (SONY PICTURES)</h2>
+           <p>The Amazing Spider-Man is a Sony Pictures production starring Andrew Garfield as Spider-Man. The movie stands out by deeply exploring Peter Parker’s romantic relationship with Gwen Stacy, highlighting the genuine love and emotional connection between them.</p>
+      <p>Andrew Garfield attended Comic-Con stated how Spider-man inspired himself:</p>  <p>"Stan Lee says that the reason why spidey is so popular is because all of us can relate to him and i agree. I needed spidey in my life, when i was kid and he gave me hope and every comic i read he was living out mine, and every skinny boys fantasy of being stronger, of being free of the body i was born into."</p>
+    </div>
+  </section>
+  
+  <section class="poster">
+    <img src="ASSETS/spiderman tom.png" alt="Spider-Man Poster" />
+    <div class="poster-text">
+		<h2>Spider-Man Homecoming (MCU Spider-Man)</h2>
+            <p>Tom Holland’s Spider-Man presents a fresh, youthful take on Peter Parker — a high school student juggling classes, friendships, and the weight of great responsibility. First appearing in Captain America: Civil War (2016) and later headlining his own trilogy, Holland’s Peter is guided early by Tony Stark, giving his story a unique mentor-protégé dynamic. Over time, he learns to stand on his own, making tough choices that show his growth from an eager teen to a mature hero willing to sacrifice for others.</p>
+      <p>His journey is filled with moments of inspiration that resonate beyond the screen. Memorable lines include Tony’s advice: “If you’re nothing without the suit, then you shouldn’t have it” and Peter’s own reminder, “I’m nothing without my friends.” He reflects his grounded heroism in “You can’t be a friendly neighborhood Spider-Man if there’s no neighborhood” and his moral compass in “When you can do the things that I can, but you don’t… bad things happen because of you.” In No Way Home, his quiet sacrifice is summed up in “This is my problem, and I’m not gonna drag you into it” — a line that captures the heart of his selflessness.</p>
+    </div>
+  </section>
+  <section id="comic">
+  <section class="comic-books" id="comic-books">
+    <div class="comic-books-text">
+      <h2>Comic Books (1st Appearance)</h2>
+      <p>Published in August 1962 by Marvel Comics, Amazing Fantasy #15 was written by Stan Lee and illustrated by Steve Ditko. It’s widely regarded as one of the most important superhero debuts in comic history, introducing readers to the teenage hero who would become a cultural icon: Spider-Man.</p>
+
+<p>The comic begins with Peter Parker, a shy and studious high school student living in Queens, New York. He lives with his elderly Aunt May and Uncle Ben, who adore him, but Peter is often the target of bullying by his peers for being more interested in science than sports.
+One night, Peter attends a science exhibition where a demonstration with a particle accelerator (or “atomic device” in 1960s terms) is taking place. In a twist of fate, a radioactive spider descends from its web and bites him on the hand. Almost immediately, Peter feels strange — dizzy, unsteady — and soon discovers that he has gained extraordinary abilities:</p>
+<p>• The proportionate strength of a spider (he can lift heavy objects with ease),</p>
+<p>• Superhuman agility and balance,</p>
+<p>• The ability to cling to walls and ceilings,</p>
+<p>• A mysterious “spider-sense” that warns him of danger,</p>
+		<p></p>
+<p>Eager to test his powers, Peter crafts a costume and invents mechanical web-shooters, devices that allow him to swing from buildings and create webbing for offense or defense.
+At first, Peter doesn’t set out to be a hero. Instead, he uses his powers for personal gain, performing on television and in wrestling matches to earn money and fame.
+The Turning Point
+One evening after a performance, Peter allows a burglar to run past him, reasoning that it’s “not his problem.” He’s focused only on himself, a decision that will haunt him forever.
+Days later, tragedy strikes — his Uncle Ben is murdered during a break-in. Peter puts on his costume, determined to catch the killer. When he corners the criminal, Peter is shocked to discover it’s the same burglar he had earlier allowed to escape.
+The realization hits him hard: if he had acted when he had the chance, Uncle Ben would still be alive.</p>
+    </div>
+    <div class="comic-books-image">
+      <img src="ASSETS/first comic book.png" alt="Spider-Man Comic Books Collection" />
+    </div>
+  </section>
+	  <section class="comic-books" id="comic-books-reverse">
+		  <div class="comic-books-image">
+      <img src="ASSETS/spidermannomore.jpg" alt="Spider-Man Comic Books Collection" />
+    </div>
+    <div class="comic-books-text">
+      <h2>Most Famous Comic | Spider-Man NO More</h2>
+      <p>In July 1967, The Amazing Spider-Man #50 introduced one of the most iconic and emotional moments in the character’s history — a story simply titled “Spider-Man No More!”. Written by Stan Lee and illustrated by John Romita Sr., the issue follows Peter Parker at a breaking point. Tired of the endless struggles that come with balancing his personal life and his identity as Spider-Man, Peter grows disillusioned. The public continues to mistrust him thanks to J. Jonah Jameson’s relentless newspaper attacks, crime never seems to stop, and his personal relationships suffer because of his constant absences. Frustrated and feeling unappreciated, Peter makes a life-changing decision.</p>
+
+<p>In one of the most memorable scenes ever drawn in a comic book, Peter walks away from his Spider-Man identity — literally. After a long night of doubt, he leaves his red-and-blue costume in a trash can in a shadowy alley. The image of Spider-Man’s suit discarded and forgotten, with Peter walking away in the background, would become one of the most famous single panels in comic history. The abandoned suit is found and delivered to the Daily Bugle, where Jameson gleefully announces to the city that Spider-Man has quit.</p>
+
+<p>At first, Peter tries to enjoy a normal life, free from the constant demands of being a superhero. But it doesn’t take long for him to see the consequences. Without Spider-Man to protect New York, crime rates surge, and a dangerous new mob boss, the Kingpin, begins tightening his control over the city. One night, Peter intervenes when he sees a man being attacked, and the incident triggers a powerful memory of Uncle Ben’s death. He remembers the lesson that shaped his life: with great power, there must also come great responsibility.</p>
+
+<p>Realizing that he cannot turn his back on the people who need him, Peter retrieves his costume and returns to the streets as Spider-Man. In a thrilling comeback, he takes on the Kingpin’s men, reestablishing himself as the city’s protector. Though the burden of being Spider-Man will never be easy, Peter accepts that it is an inseparable part of who he is. Spider-Man No More! remains one of the most celebrated and influential Spider-Man stories, a defining tale about duty, sacrifice, and the unshakable responsibility that comes with power.</p>
+    </div>
+ 
+  </section>
+	  
+	    <section class="comic-books" id="comic-books-1">
+    <div class="comic-books-text">
+		<h2>Most Recent Comic | The Amazing Spider-Man (2022-Present)</h2>
+      <p>In April 2022, Marvel relaunched The Amazing Spider-Man with writer Zeb Wells and artist John Romita Jr., kicking off the character’s 60th anniversary in a new, more complicated status quo. Peter Parker found himself on bad terms with friends and allies, distant from Mary Jane, and working for Oscorp. Over the next few years, the run tackled major arcs like Dark Web, Gang War, and Eight Deaths of Spider-Man, blending street-level crime stories with mystical, high-stakes adventures. These issues reintroduced classic villains like the Hobgoblin and Kingpin, pushed Peter into desperate situations, and forced him to balance his personal struggles with his duty as Spider-Man.</p>
+
+<p>In April 2025, Marvel will relaunch The Amazing Spider-Man again with a new #1, written by Joe Kelly with art by Pepe Larraz and John Romita Jr. This fresh chapter begins with Peter jobless, under pressure from old foes like the Rhino, and facing a powerful new threat connected to a long-dormant villain. While the legacy numbering is being set aside, the series promises to deliver a mix of classic Spidey action, personal drama, and high-energy visuals as Peter once again tries — and inevitably fails — to keep his life from falling apart.</p>
+    </div>
+    <div class="comic-books-image">
+      <img src="ASSETS/recent comic.png" alt="Spider-Man Comic Books Collection" />
+    </div>
+  </section>
+	  </section>
+	
+	<section class="Miles-link" id="miles-section">
+	<div class="hero-wrapper">
+    <div class="video-container">
+		
+      <video autoplay muted loop playsinline>
+        <source src="ASSETS/miles video.mp4" type="video/mp4" />
+      </video>
+		
+    </div>
+    <h2 id="Miles-text">Miles Morales</h2>
+  </div>
+		
+	
+	 <div class="image-row">
+    <img src="ASSETS/itsv.png" alt="Spider-Man Image 1">
+    <img src="ASSETS/atsv.png" alt="Spider-Man Image 2">
+    <img src="ASSETS/MILES.png" alt="Spider-Man Image 3">
+  </div>
+		</section>
+	<section id="miles-background">
+  <div class="content">
+    <div class="text">
+      <h1>Miles Morales Story</h1>
+      <p>
+   In Spider-Man: Into the Spider-Verse, Brooklyn teenager Miles Morales is bitten by a radioactive spider during a night out with his uncle Aaron and starts developing powers he doesn’t fully understand. While wandering the subway tunnels, he stumbles into a battle between his universe’s Spider-Man and the crime lord Kingpin, who is using a massive collider to open portals to other realities in a desperate attempt to reunite with his dead family. Spider-Man is mortally wounded but entrusts Miles with a device to shut the machine down. When the collider explodes, Spider-People from other dimensions are pulled into Miles’s world: the weary but wisecracking Peter B. Parker, the agile and guarded Gwen Stacy, futuristic mech pilot Peni Parker, black-and-white detective Spider-Man Noir, and the cartoonish yet surprisingly brave Spider-Ham. Struggling to control his powers, Miles faces heartbreak when he learns Aaron is the villainous Prowler and then loses him to Kingpin’s rage. Realizing that courage is a choice, Miles designs his own suit, masters his abilities, and takes a leap of faith. In a chaotic showdown inside the collider, he uses his unique venom strike and camouflage to defeat Kingpin, send his new friends home, and embrace his role as his city’s Spider-Man.</p>
+		
+	<p>
+	In Spider-Man: Across the Spider-Verse, the focus broadens to reveal Gwen Stacy’s struggles in her own dimension, where her double life as Spider-Woman isolates her from her police-captain father after a tragic incident involving her best friend Peter Parker. She’s recruited into the Spider-Society, an interdimensional network led by Miguel O’Hara and Jessica Drew that protects the multiverse from dangerous anomalies. Over a year after the collider incident, Miles has grown into his role as Spider-Man but feels alone, missing his friends from other worlds. When Gwen visits him, they pursue the Spot — a seemingly clumsy villain who can open portals using his body, but who grows stronger after absorbing collider energy from other universes. Gwen brings Miles to the Spider-Society headquarters, a sprawling hub filled with countless Spider-Variants, where Miguel reveals the concept of “canon events” — unavoidable tragedies in every Spider-Person’s life that, if altered, could unravel entire realities. Miguel warns that Miles’s father is fated to die in such an event, and that Miles himself is an “anomaly” never meant to be Spider-Man. Refusing to accept this, Miles escapes the Society’s pursuit, using their technology to try to return home — but ends up in a darker alternate Earth where his father is dead, his uncle Aaron is alive, and the local version of himself is the Prowler. Meanwhile, the Spot fully embraces his destructive power and targets Miles’s real home, while Gwen assembles her own rebel team of Spider-Allies to save him, leading into an inevitable multiversal clash.</p>
+		
+    </div>
+	  
+    <div class="image">
+      <img src="ASSETS/miles poster.jpg" alt="Miles Morales in action">
+    </div>
+  </div>
+</section>
+<footer id="intro-footer">
+  <div class="footer-container">
+    <p>© 2025 SpiderVerseHub — This is a fan-made website. All characters, movies, and related media belong to their respective copyright owners.</p>
+    <p>Created by <span class="creator-name">Damon Viana</span></p>
+  </div>
+</footer>
+
+</main> <!-- close your content -->
+
+<footer id="end-footer">
+  <div class="footer-container">
+    <p>© 2025 SpiderVerseHub — This is a fan-made website. All characters, movies, and related media belong to their respective copyright owners.</p>
+    <p>Created by <span class="creator-name">Damon Viana</span></p>
+  </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const overlayMenu = document.getElementById('overlay-menu');
+  const closeOverlayBtn = document.getElementById('close-overlay-btn');
+  const spidermanText = document.getElementById('spiderman-text');
+  const navbar = document.getElementById('navbar');
+  const firstHero = document.querySelector('.hero-wrapper'); // Only first hero for visibility trigger
+  const navbarTimeline = document.getElementById('navbar-timeline');
+  const liveActionLink = document.getElementById('live-action-link');
+  const comicsLink = document.getElementById('comics-link');
+  const milesLink = document.getElementById('Miles-link');
+
+  // Open/close menu
+  function openMenu() {
+    overlayMenu.classList.add('open');
+    menuBtn.innerHTML = '&times;';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    overlayMenu.classList.remove('open');
+    menuBtn.innerHTML = '&#9776;';
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', () => {
+    overlayMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  closeOverlayBtn.addEventListener('click', closeMenu);
+
+  // Scroll behavior
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const fadeDistance = 400;
+
+    // Fade & move Spider-Man text
+    if (scrollY < fadeDistance) {
+      const progress = scrollY / fadeDistance;
+      spidermanText.style.transform = `translateY(${ -50 - progress * 40 }%)`;
+      spidermanText.style.opacity = 1 - progress;
+    } else {
+      spidermanText.style.opacity = 0;
+    }
+
+    // Show timeline navbar after first hero section
+    if (scrollY > firstHero.offsetHeight - 70) {
+      navbar.classList.add('scrolled');
+      navbarTimeline.classList.add('visible');
+    } else {
+      navbar.classList.remove('scrolled');
+      navbarTimeline.classList.remove('visible');
+    }
+
+    // Section offsets
+    const posterSection = document.getElementById('poster-section').offsetTop;
+    const comicSection = document.getElementById('comic-books').offsetTop;
+    const milesSection = document.getElementById('miles-section').offsetTop;
+
+    // Highlight active link in timeline navbar
+    if (scrollY >= milesSection - 100) {
+      milesLink.classList.add('active');
+      comicsLink.classList.remove('active');
+      liveActionLink.classList.remove('active');
+    } else if (scrollY >= comicSection - 100) {
+      comicsLink.classList.add('active');
+      liveActionLink.classList.remove('active');
+      milesLink.classList.remove('active');
+    } else {
+      liveActionLink.classList.add('active');
+      comicsLink.classList.remove('active');
+      milesLink.classList.remove('active');
+    }
+  });
+
+  // Smooth scroll for nav links
+  liveActionLink.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('poster-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  comicsLink.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('comic-books').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  milesLink.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('miles-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+	  window.addEventListener('load', () => {
+    const introFooter = document.getElementById('intro-footer');
+
+    // Show intro footer only once per tab session
+    if (!sessionStorage.getItem('introFooterShown')) {
+      introFooter.classList.add('show');
+      setTimeout(() => {
+        introFooter.classList.remove('show');
+      }, 2000);
+      sessionStorage.setItem('introFooterShown', 'true');
+    }
+  });
+	
+window.addEventListener('load', function() {
+  document.getElementById('preloader').style.display = 'none';
+});
+
+
+// Show loader only for external page navigation
+document.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+
+    // Skip loader if link is an anchor or doesn't have an href
+    if (!href || href.startsWith('#')) return;
+
+    // Show loader, then navigate after short delay
+    e.preventDefault();
+    document.getElementById('preloader').style.display = 'flex';
+    setTimeout(() => {
+      window.location.href = href;
+    }, 500); // Delay so user sees bar
+  });
+});
+</script>
+
+</body>
+</html>
+
